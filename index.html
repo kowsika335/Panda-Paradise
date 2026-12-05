@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panda Paradise - Panda Doll Store</title><link rel="icon" href="/images/hero.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/style.css"></head><body>
+<header class="nav">
+  <a class="logo" href="#top">🐼 Panda Paradise</a>
+  <button id="menuBtn" class="icon menu-btn" aria-label="Menu">☰</button>
+  <nav id="links"><a href="#top">Home</a><a href="#featured">Featured</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <button id="cartBtn" class="btn small">🛒 Cart <span id="count" class="badge">0</span></button>
+</header>
+<main id="top">
+  <section class="hero">
+    <div>
+      <h1>Welcome to Panda Paradise 🐼</h1>
+      <p class="tagline">Bring Home Your Cuddly Happiness!</p>
+      <p>Soft panda friends for birthdays, gifting and everyday hugs.</p>
+      <a class="btn" href="#shop">Shop Now</a>
+    </div>
+    <img class="hero-img" src="/images/hero.svg" alt="Large panda doll illustration with a pink bow">
+  </section>
+  <section id="featured"><h2>Featured Pandas</h2><div id="featuredGrid" class="grid"></div></section>
+  <section id="shop">
+    <h2>Our Collection</h2>
+    <div class="tools"><input id="search" type="search" placeholder="Search pandas" aria-label="Search pandas">
+      <select id="sort" aria-label="Sort"><option value="new">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+    <div id="cats" class="chips"></div>
+    <div id="grid" class="grid"><p>Loading pandas…</p></div>
+  </section>
+</main>
+<footer>
+  <div id="about"><h3>About Us</h3><p>Panda Paradise is an online panda doll store, bringing cuddly happiness to your home.</p></div>
+  <div id="contact"><h3>Contact Us</h3><p><a href="tel:+919787204557">📞 +91 97872 04557</a></p>
+    <p><a href="https://wa.me/919787204557?text=Hi%20Panda%20Paradise!" target="_blank" rel="noopener">💬 WhatsApp</a></p>
+    <p><a href="https://www.instagram.com/dreamyspines" target="_blank" rel="noopener">📸 Instagram</a></p></div>
+  <div><h3>Policies</h3><p><a href="/privacy.html">Privacy Policy</a></p><p><a href="/returns.html">Return Policy</a></p></div>
+</footer>
+
+<div id="shade" class="shade" hidden></div>
+<aside id="cart" class="drawer" aria-label="Shopping cart">
+  <div class="row"><h2>Your Cart</h2><button class="icon" data-close aria-label="Close">✕</button></div>
+  <div id="cartItems"></div>
+  <div id="cartSummary"></div>
+  <button id="checkoutBtn" class="btn wide">Proceed to Checkout</button>
+</aside>
+<dialog id="checkout">
+  <div class="row"><h2>Checkout</h2><button class="icon" type="button" id="closeCheckout" aria-label="Close">✕</button></div>
+  <form id="orderForm" class="form">
+    <label>Customer name<input name="name" required minlength="2" autocomplete="name"></label>
+    <label>Phone number<input name="phone" required type="tel" placeholder="10-digit mobile" autocomplete="tel"></label>
+    <label>Delivery address (with PIN code)<textarea name="address" required minlength="10" rows="3" autocomplete="street-address"></textarea></label>
+    <div id="summary" class="summary"></div>
+    <label class="check"><input type="radio" name="payment" value="cod" checked> Cash on Delivery</label>
+    <label class="check"><input type="radio" name="payment" value="online" id="onlineOpt"> <span id="onlineText">Pay online (UPI, card, net banking)</span></label>
+    <p id="formError" class="error" role="alert"></p>
+    <button class="btn wide" id="placeBtn">Place Order</button>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="/js/app.js"></script></body></html>
